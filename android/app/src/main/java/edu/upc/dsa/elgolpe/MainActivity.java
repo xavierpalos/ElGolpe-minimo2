@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import edu.upc.dsa.elgolpe.botiga.BotigaActivity;
 import edu.upc.dsa.elgolpe.botiga.InventariActivity;
+import edu.upc.dsa.elgolpe.denuncies.DenunciaActivity;
+import edu.upc.dsa.elgolpe.denuncies.DenunciesActivity;
 
 /**
  * Pantalla després del login: mostra l'usuari i les monedes i porta a la botiga, a l'inventari i al perfil.
@@ -36,6 +38,12 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnPerfil = findViewById(R.id.btnPerfil);
         btnPerfil.setOnClickListener(v -> startActivity(new Intent(this, PerfilActivity.class)));
+
+        // Denúncies d'abús (segon mínim)
+        Button btnDenuncia = findViewById(R.id.btnDenuncia);
+        Button btnDenuncies = findViewById(R.id.btnDenuncies);
+        btnDenuncia.setOnClickListener(v -> startActivity(new Intent(this, DenunciaActivity.class)));
+        btnDenuncies.setOnClickListener(v -> startActivity(new Intent(this, DenunciesActivity.class)));
 
         Button btnTancarSessio = findViewById(R.id.btnTancarSessio);
         btnTancarSessio.setOnClickListener(v -> {

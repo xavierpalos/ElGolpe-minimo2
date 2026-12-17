@@ -140,6 +140,48 @@ La usan `UsuarioManagerImpl`, `MuseoManagerImpl` y `PartidaManagerImpl`. `Tienda
 - **Validación**: nombre, email, contraseña y cantidades se validan en el servidor (`util/Validador`) y también en la web y en Android.
 - **Limitación conocida**: la API no tiene tokens de sesión. Las rutas `/usuarios/{id}/...` se fían del `id` de la URL. Por eso, borrar la cuenta pide la contraseña.
 
+## Segundo mínimo: denuncias de abusos
+
+**Enunciado:** notificar un abuso o denuncia desde la app y ver en otra pantalla todas las denuncias.
+T1: actividad Android con un formulario. T2: `POST /issue` que recibe la denuncia y `GET` que devuelve un listado con datos *dummy*.
+
+### Qué está implementado
+- **Backend** (`services/IssuesService.java`, `dto/IssueTO.java`):
+  - `POST /dsaApp/elgolpe/issue` recibe `{ date, title, message, sender }` y la escribe en la consola del servidor (`DENUNCIA RECIBIDA: ...`).
+    Si falta el título, el mensaje o quien la envía, responde 400. Si no llega la fecha, pone la de hoy.
+  - `GET /dsaApp/elgolpe/issue` devuelve 2 denuncias de ejemplo más las enviadas desde que arrancó el servidor, la más reciente primero.
+  - **Sin base de datos**, como pide el enunciado: las enviadas se guardan solo en memoria y se pierden al parar el servidor.
+- **Android** (paquete `denuncies`), las dos pantallas llaman a la API con **Retrofit** (`ElGolpeApi.enviarDenuncia` y `getDenuncies`):
+  - `DenunciaActivity`: formulario con título y mensaje. La fecha (hoy) y quien la envía (el usuario de la sesión) se ponen solos.
+    Comprueba que no haya campos vacíos antes de enviar y muestra los errores del servidor o de conexión.
+  - `DenunciesActivity`: lista de todas las denuncias (título, fecha, mensaje y quien la envía), con un botón para crear una nueva.
+    Se recarga al volver del formulario, así la denuncia enviada aparece arriba.
+  - Acceso desde la pantalla principal: botones **"Notificar una denúncia"** y **"Veure denúncies"**.
+
+### De dónde salen las denuncias de "Veure denúncies"
+- **Las 2 de ejemplo** (de `vera` y `nico`) están escritas a mano en `IssuesService.java`. No son usuarios reales: son datos *dummy*.
+- **Las que envías desde la app** se añaden a la misma lista.
+- **La lista es una sola para todo el servidor**, así que el `GET` las devuelve todas juntas (las de ejemplo y las de cualquier usuario), la última primero.
+- Todo está en memoria: al reiniciar el servidor solo quedan las 2 de ejemplo.
+
+### Qué funciona (probado)
+- `POST /issue` con todos los campos → 201 y la denuncia aparece en la consola del servidor.
+- `POST /issue` sin título → 400.
+- `GET /issue` → las de ejemplo y las enviadas, la más reciente primero.
+- En el emulador: enviar el formulario vacío marca los dos campos como obligatorios; enviarlo relleno muestra "Denúncia enviada" y la denuncia sale la primera en "Veure denúncies".
+
+### Qué queda pendiente
+- Guardar las denuncias en la base de datos (no se pedía: las rutas son *dummy*).
+- Una pantalla de administración para revisar o cerrar las denuncias.
+- El campo `sender` lo pone la app con el usuario de la sesión; el servidor no lo comprueba (no hay tokens, ver *Seguridad*).
+
+### Cómo probarlo
+1. Arrancar el servidor y abrir la app en el emulador.
+2. Iniciar sesión → **Notificar una denúncia** → rellenar título y mensaje → **Enviar denúncia**.
+3. **Veure denúncies**: la denuncia nueva sale la primera.
+4. En la consola del servidor aparece `DENUNCIA RECIBIDA: Issue{...}`.
+5. También se puede probar desde Swagger, en el apartado `/elgolpe/issue`.
+
 ## Estado del proyecto
 
 ### Hecho y funcionando

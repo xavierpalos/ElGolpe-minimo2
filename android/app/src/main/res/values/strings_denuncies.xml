@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Denúncies d'abús (segon mínim) -->
+    <string name="main_notificar_denuncia">Notificar una denúncia</string>
+    <string name="main_veure_denuncies">Veure denúncies</string>
+
+    <!-- Formulari -->
+    <string name="denuncia_titol">Nova denúncia</string>
+    <string name="denuncia_explicacio">Explica què ha passat. La denúncia arribarà als administradors.</string>
+    <string name="denuncia_remitent">Enviada per %1$s · %2$s</string>
+    <string name="denuncia_camp_titol">Títol</string>
+    <string name="denuncia_camp_missatge">Missatge</string>
+    <string name="denuncia_enviar">Enviar denúncia</string>
+    <string name="denuncia_enviada">Denúncia enviada</string>
+
+    <!-- Llista -->
+    <string name="denuncies_titol">Denúncies</string>
+    <string name="denuncies_nova">Nova denúncia</string>
+    <string name="denuncies_buit">No hi ha cap denúncia.</string>
+    <string name="denuncies_per">Enviada per %1$s</string>
+</resources>

@@ -8,6 +8,7 @@ import edu.upc.dsa.elgolpe.models.DevolucionRequest;
 import edu.upc.dsa.elgolpe.models.DevolucionRespuesta;
 import edu.upc.dsa.elgolpe.models.EliminarCuentaRequest;
 import edu.upc.dsa.elgolpe.models.InventarioItem;
+import edu.upc.dsa.elgolpe.models.Issue;
 import edu.upc.dsa.elgolpe.models.LoginRequest;
 import edu.upc.dsa.elgolpe.models.Objeto;
 import edu.upc.dsa.elgolpe.models.PartidaHistorial;
@@ -63,4 +64,14 @@ public interface ElGolpeApi {
      */
     @POST("usuarios/{id}/devoluciones")
     Call<DevolucionRespuesta> retornar(@Path("id") int usuarioId, @Body DevolucionRequest body);
+
+    // ---------- Denúncies (segon mínim: rutes dummy, sense base de dades) ----------
+
+    /** 201 denúncia rebuda · 400 falta el títol, el missatge o qui l'envia */
+    @POST("issue")
+    Call<Issue> enviarDenuncia(@Body Issue body);
+
+    /** 200 totes les denúncies, la més recent primer */
+    @GET("issue")
+    Call<List<Issue>> getDenuncies();
 }

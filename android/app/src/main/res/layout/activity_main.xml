@@ -39,6 +39,21 @@
         android:layout_marginTop="8dp"
         android:text="@string/main_anar_perfil" />
 
+    <!-- Denúncies d'abús (segon mínim) -->
+    <Button
+        android:id="@+id/btnDenuncia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/main_notificar_denuncia" />
+
+    <Button
+        android:id="@+id/btnDenuncies"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/main_veure_denuncies" />
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
